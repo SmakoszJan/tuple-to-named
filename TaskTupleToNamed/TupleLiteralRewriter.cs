@@ -28,7 +28,7 @@ public sealed record NewExpr(string TypeName, IReadOnlyList<Expr> Args) : Expr
 
     public override int GetHashCode()
     {
-        return HashCode.Combine(Args);
+        return HashCode.Combine(TypeName, HashCode.Combine(Args));
     }
 }
 
